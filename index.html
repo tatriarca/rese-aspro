@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReseñaPro — Gestión de Reputación Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface2: #21262D;
+    --gold: #F5C518;
+    --gold-dim: #C49A10;
+    --text: #E8E8E8;
+    --muted: #8B949E;
+    --white: #ffffff;
+    --green: #3FB950;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  header {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse at center, rgba(245,197,24,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(245,197,24,0.12);
+    border: 1px solid rgba(245,197,24,0.3);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+
+  .stars-display {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .stars-display span {
+    font-size: 24px;
+  }
+
+  .trust-line {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .trust-line strong {
+    color: var(--text);
+  }
+
+  /* FREE PILL — BIGGER + ANIMATED */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.4), 0 4px 20px rgba(63, 185, 80, 0.15);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(63, 185, 80, 0), 0 4px 30px rgba(63, 185, 80, 0.35);
+      transform: scale(1.03);
+    }
+  }
+
+  .free-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(63, 185, 80, 0.12);
+    border: 1.5px solid rgba(63, 185, 80, 0.5);
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 100px;
+    margin-top: 28px;
+    cursor: pointer;
+    text-decoration: none;
+    animation: pulse-glow 2.4s ease-in-out infinite;
+    letter-spacing: 0.01em;
+  }
+
+  .free-pill:hover {
+    background: rgba(63,185,80,0.22);
+    animation: none;
+    transform: scale(1.05);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  /* PLANS GRID */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .plans-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid #30363D;
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--gold), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245,197,24,0.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(245,197,24,0.06);
+  }
+
+  .card:hover::before { opacity: 0.06; }
+
+  .card > * { position: relative; z-index: 1; }
+
+  .card.featured {
+    border-color: rgba(245,197,24,0.4);
+    background: linear-gradient(160deg, #1C2128 0%, #161B22 100%);
+  }
+
+  .featured-tag {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .plan-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .plan-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .plan-reviews {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .plan-reviews::before {
+    content: '★';
+  }
+
+  .plan-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .plan-price sup {
+    font-size: 18px;
+    vertical-align: super;
+    color: var(--gold);
+  }
+
+  .plan-period {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+
+  .plan-features li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 1px solid #21262D;
+  }
+
+  .plan-features li:last-child { border-bottom: none; }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .guarantee {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border: 1px solid #30363D;
+    line-height: 1.5;
+  }
+
+  .btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 20px;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-wa:hover {
+    background: #e0b200;
+    transform: scale(1.02);
+  }
+
+  .wa-icon {
+    font-size: 16px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #30363D 20%, #30363D 80%, transparent);
+    margin: 0 20px 80px;
+  }
+
+  /* FEATURES STRIP — FIXED */
+  .features-strip {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+    max-width: 900px;
+  }
+
+  .feature-item {
+    background: var(--surface);
+    border: 1px solid #30363D;
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    flex: 1 1 240px;
+    max-width: 280px;
+    min-width: 200px;
+  }
+
+  .feature-item .icon { font-size: 28px; margin-bottom: 10px; display: block; }
+
+  .feature-item strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    color: var(--white);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .feature-item p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #21262D;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  footer p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .plans-grid, .plans-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .features-strip { gap: 16px; }
+  }
+
+  @media (max-width: 580px) {
+    .plans-grid, .plans-grid-2 { grid-template-columns: 1fr; }
+    .feature-item { max-width: 100%; min-width: unset; flex: 1 1 100%; }
+    .free-pill { font-size: 15px; padding: 14px 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .free-pill { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="badge">Reputación Online · Google Maps</div>
+  <h1>Tu negocio merece<br><span>5 estrellas</span></h1>
+  <p class="hero-sub">Gestiona tu reputación online con reseñas reales, geolocalizadas y programadas a tu ritmo.</p>
+  <div class="stars-display">
+    <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+  </div>
+  <div class="trust-line">Más de <strong>+1.000 negocios</strong> ya mejoran su posicionamiento</div>
+  <a href="https://wa.me/1234567890?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20ReseñaPro%20%E2%80%94%201%20rese%C3%B1a%20gratis" class="free-pill">🎁 Solicita tu primera reseña gratis</a>
+</header>
+
+<!-- WHY STRIP -->
+<div class="features-strip">
+  <div class="feature-item">
+    <span class="icon">📍</span>
+    <strong>Usuarios Geolocalizados</strong>
+    <p>Cuentas con historial real en tu zona. Mayor relevancia para Google.</p>
+  </div>
+  <div class="feature-item">
+    <span class="icon">📅</span>
+    <strong>Publicación Programada</strong>
+    <p>Tú decides cuándo aparece cada reseña. Natural y sin picos sospechosos.</p>
+  </div>
+  <div class="feature-item">
+    <span class="icon">🛡️</span>
+    <strong>Sin Riesgos</strong>
+    <p>Cuentas verificadas y activas. Cumple requisitos estrictos de calidad.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MONTHLY PLANS -->
+<section>
+  <div class="section-title">Planes Mensuales</div>
+  <p class="section-sub">Sin permanencia. Cancela cuando quieras.</p>
+
+  <div class="plans-grid">
+
+    <!-- Gladiator -->
+    <div class="card">
+      <span class="plan-icon">⚔️</span>
+      <div class="plan-name">Gladiator</div>
+      <div class="plan-reviews">2 reseñas al mes</div>
+      <div class="plan-price"><sup>€</sup>25,90</div>
+      <div class="plan-period">/ mes · IVA incluido</div>
+      <ul class="plan-features">
+        <li>Usuarios reales y geolocalizados</li>
+        <li>Incluye Local Guides</li>
+        <li>Eliges: estrellas, texto e imágenes</li>
+      </ul>
+      <div class="guarantee">✅ IVA incluido · Sin permanencia · 1 mes de garantía desde la publicación</div>
+      <a class="btn-wa" href="https://wa.me/1234567890?text=Hola%21+Me+interesa+el+Plan+Gladiator+%E2%80%94+2+rese%C3%B1as%2Fmes+%E2%80%94+19%2C90%E2%82%AC%2Fmes.+%C2%BFMe+pueden+dar+m%C3%A1s+informaci%C3%B3n%3F">
+        <span class="wa-icon">💬</span> Quiero este plan
+      </a>
+    </div>
+
+    <!-- Coliseum FEATURED -->
+    <div class="card featured">
+      <div class="featured-tag">Popular</div>
+      <span class="plan-icon">🏛️</span>
+      <div class="plan-name">Coliseum</div>
+      <div class="plan-reviews">5 reseñas al mes</div>
+      <div class="plan-price"><sup>€</sup>55,00</div>
+      <div class="plan-period">/ mes · IVA incluido</div>
+      <ul class="plan-features">
+        <li>Usuarios reales y geolocalizados</li>
+        <li>Incluye Local Guides</li>
+        <li>Eliges: estrellas, texto e imágenes</li>
+      </ul>
+      <div class="guarantee">✅ IVA incluido · Sin permanencia · 1 mes de garantía desde la publicación</div>
+      <a class="btn-wa" href="https://wa.me/1234567890?text=Hola%21+Me+interesa+el+Plan+Coliseum+%E2%80%94+5+rese%C3%B1as%2Fmes+%E2%80%94+49%2C50%E2%82%AC%2Fmes.+%C2%BFMe+pueden+dar+m%C3%A1s+informaci%C3%B3n%3F">
+        <span class="wa-icon">💬</span> Quiero este plan
+      </a>
+    </div>
+
+    <!-- Imperator -->
+    <div class="card">
+      <span class="plan-icon">👑</span>
+      <div class="plan-name">Imperator</div>
+      <div class="plan-reviews">10 reseñas al mes</div>
+      <div class="plan-price"><sup>€</sup>98,90</div>
+      <div class="plan-period">/ mes · IVA incluido</div>
+      <ul class="plan-features">
+        <li>Usuarios reales y geolocalizados</li>
+        <li>Incluye Local Guides</li>
+        <li>Eliges: estrellas, texto e imágenes</li>
+      </ul>
+      <div class="guarantee">✅ IVA incluido · Sin permanencia · 1 mes de garantía desde la publicación</div>
+      <a class="btn-wa" href="https://wa.me/1234567890?text=Hola%21+Me+interesa+el+Plan+Imperator+%E2%80%94+10+rese%C3%B1as%2Fmes+%E2%80%94+98%2C90%E2%82%AC%2Fmes.+%C2%BFMe+pueden+dar+m%C3%A1s+informaci%C3%B3n%3F">
+        <span class="wa-icon">💬</span> Quiero este plan
+      </a>
+    </div>
+
+  </div>
+
+  <!-- IMPERIUM ROW -->
+  <br>
+  <div class="plans-grid-2">
+
+    <!-- Imperium S -->
+    <div class="card">
+      <span class="plan-icon">🥇</span>
+      <div class="plan-name">Imperium S</div>
+      <div class="plan-reviews">20 reseñas al mes</div>
+      <div class="plan-price"><sup>€</sup>193,90</div>
+      <div class="plan-period">/ mes · IVA incluido</div>
+      <ul class="plan-features">
+        <li>Usuarios reales y geolocalizados</li>
+        <li>Incluye Local Guides</li>
+        <li>Eliges: estrellas, texto e imágenes</li>
+        <li>Asistencia prioritaria con técnicos</li>
+      </ul>
+      <div class="guarantee">✅ IVA incluido · Sin permanencia · 1 mes de garantía desde la publicación</div>
+      <a class="btn-wa" href="https://wa.me/1234567890?text=Hola%21+Me+interesa+el+Plan+Imperium+S+%E2%80%94+20+rese%C3%B1as%2Fmes+%E2%80%94+189%2C90%E2%82%AC%2Fmes.+%C2%BFMe+pueden+dar+m%C3%A1s+informaci%C3%B3n%3F">
+        <span class="wa-icon">💬</span> Quiero este plan
+      </a>
+    </div>
+
+    <!-- Imperium M -->
+    <div class="card featured">
+      <div class="featured-tag">Más potencia</div>
+      <span class="plan-icon">🏆</span>
+      <div class="plan-name">Imperium M</div>
+      <div class="plan-reviews">30 reseñas al mes</div>
+      <div class="plan-price"><sup>€</sup>289,50</div>
+      <div class="plan-period">/ mes · IVA incluido</div>
+      <ul class="plan-features">
+        <li>Usuarios reales y geolocalizados</li>
+        <li>Incluye Local Guides</li>
+        <li>Eliges: estrellas, texto e imágenes</li>
+      </ul>
+      <div class="guarantee">✅ IVA incluido · Sin permanencia · 1 mes de garantía desde la publicación</div>
+      <a class="btn-wa" href="https://wa.me/1234567890?text=Hola%21+Me+interesa+el+Plan+Imperium+M+%E2%80%94+30+rese%C3%B1as%2Fmes+%E2%80%94+279%2C50%E2%82%AC%2Fmes.+%C2%BFMe+pueden+dar+m%C3%A1s+informaci%C3%B3n%3F">
+        <span class="wa-icon">💬</span> Quiero este plan
+      </a>
+    </div>
+
+    <!-- Imperium L -->
+    <div class="card">
+      <span class="plan-icon">🌟</span>
+      <div class="plan-name">Imperium L</div>
+      <div class="plan-reviews">50 reseñas al mes</div>
+      <div class="plan-price"><sup>€</sup>530,90</div>
+      <div class="plan-period">/ mes · IVA incluido</div>
+      <ul class="plan-features">
+        <li>Usuarios reales y geolocalizados</li>
+        <li>Incluye Local Guides</li>
+        <li>Eliges: estrellas, texto e imágenes</li>
+      </ul>
+      <div class="guarantee">✅ IVA incluido · Sin permanencia · 1 mes de garantía desde la publicación</div>
+      <a class="btn-wa" href="https://wa.me/1234567890?text=Hola%21+Me+interesa+el+Plan+Imperium+L+%E2%80%94+50+rese%C3%B1as%2Fmes+%E2%80%94+459%2C90%E2%82%AC%2Fmes.+%C2%BFMe+pueden+dar+m%C3%A1s+informaci%C3%B3n%3F">
+        <span class="wa-icon">💬</span> Quiero este plan
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA FINAL -->
+<div style="text-align:center; padding: 0 20px 80px; max-width: 600px; margin: 0 auto;">
+  <div class="section-title" style="font-size:24px;">¿Tienes dudas?</div>
+  <p style="color: var(--muted); margin: 12px 0 28px; font-size:15px;">Escríbenos por WhatsApp y te ayudamos a elegir el plan que mejor se adapta a tu negocio.</p>
+  <a class="btn-wa" style="max-width:280px; margin:0 auto;" href="https://wa.me/1234567890?text=Hola%21+Quiero+informaci%C3%B3n+sobre+ReseñaPro+para+mi+negocio.">
+    <span class="wa-icon">💬</span> Hablar con un asesor
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Reseña<span>Pro</span></div>
+  <p>Servicio de gestión de reputación y Local SEO para Google Business Profile</p>
+  <p style="margin-top:12px; font-size:12px;">© 2026 ReseñaPro · Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
